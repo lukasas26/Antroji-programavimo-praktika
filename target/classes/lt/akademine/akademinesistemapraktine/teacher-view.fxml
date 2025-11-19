@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="lt.akademine.akademinesistemapraktine.controller.TeacherController">
+
+    <!-- VIDURYS: lentele -->
+    <center>
+        <VBox spacing="10" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Dėstytojo valdymo panelė"
+                   style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="gradeTable" prefWidth="600">
+                <columns>
+                    <TableColumn fx:id="studentCol" text="Studentas" prefWidth="200"/>
+                    <TableColumn fx:id="subjectCol" text="Dalykas"   prefWidth="200"/>
+                    <TableColumn fx:id="gradeCol"   text="Pažymys"   prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- APAČIA: įvedimas ir mygtukai -->
+    <bottom>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <!-- STUDENTO & DALYKO PASIRINKIMAS -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Studentas:"/>
+                <ComboBox fx:id="studentCombo" prefWidth="180"/>
+
+                <Label text="Dalykas:"/>
+                <ComboBox fx:id="subjectCombo" prefWidth="180"/>
+
+                <Label text="Pažymys:"/>
+                <TextField fx:id="gradeField" prefWidth="60"/>
+            </HBox>
+
+            <!-- MYGTUKAI -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Įvesti pažymį" onAction="#addGrade"/>
+                <Button text="Atnaujinti pažymį" onAction="#updateGrade"/>
+            </HBox>
+
+            <!-- STATUS LABEL -->
+            <Label fx:id="statusLabel" text="" textFill="RED"/>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

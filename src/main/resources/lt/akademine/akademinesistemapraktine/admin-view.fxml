@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="lt.akademine.akademinesistemapraktine.controller.AdminController">
+
+    <!-- CENTRAS: Studentų + Dalykų lentelės -->
+    <center>
+        <VBox spacing="15" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="15" left="15" right="15" bottom="15"/>
+            </padding>
+
+            <!-- Pavadinimas -->
+            <Label text="Administratoriaus skydelis"
+                   style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+
+
+            <!-- Studentų lentelė -->
+            <TableView fx:id="usersTable" prefHeight="220" prefWidth="800">
+                <columns>
+                    <TableColumn fx:id="colName"     text="Vardas"   prefWidth="200"/>
+                    <TableColumn fx:id="colLastname" text="Pavardė"  prefWidth="200"/>
+                    <TableColumn fx:id="colGroup"    text="Grupė"    prefWidth="150"/>
+                </columns>
+            </TableView>
+
+            <!-- Dalykų lentelė -->
+            <Label text="Dalykai" style="-fx-font-size: 16; -fx-font-weight: bold;"/>
+            <TableView fx:id="subjectTable" prefHeight="200" prefWidth="800">
+                <columns>
+                    <TableColumn fx:id="colSubjectId"     text="ID"          prefWidth="80"/>
+                    <TableColumn fx:id="colSubjectName"   text="Dalykas"     prefWidth="300"/>
+                    <TableColumn fx:id="colSubjectTeacher" text="Dėstytojo ID" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <!-- APAČIA: Įvedimo laukai + mygtukai -->
+    <bottom>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="15" left="15" right="15" bottom="15"/>
+            </padding>
+
+            <!-- 1 eilė: Studento kūrimas -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Vardas:"/>
+                <TextField fx:id="nameField" prefWidth="120"/>
+
+                <Label text="Pavardė:"/>
+                <TextField fx:id="lastnameField" prefWidth="120"/>
+
+                <Label text="Grupė ID:"/>
+                <TextField fx:id="groupField" prefWidth="80"/>
+
+                <Button text="Pridėti naudotoją" onAction="#addUser"/>
+                <Button text="Pašalinti studentą" onAction="#deleteStudent"/>
+                <Button text="Pašalinti dėstytoją" onAction="#deleteTeacher"/>
+            </HBox>
+
+            <!-- 2 eilė: Dėstytojo ir dalyko priskyrimas -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Dėstytojas:"/>
+                <ComboBox fx:id="teacherCombo" prefWidth="200"/>
+
+                <Label text="Dalykas:"/>
+                <ComboBox fx:id="subjectCombo" prefWidth="200"/>
+
+                <Button text="Priskirti dėstytojui" onAction="#assignSubjectToTeacher"/>
+            </HBox>
+
+            <!-- 3 eilė: Naujo dalyko sukūrimas -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Naujas dalykas:"/>
+                <TextField fx:id="newSubjectNameField" prefWidth="200"/>
+
+                <Button text="Sukurti dalyką" onAction="#addSubject"/>
+                <Button text="Trinti pasirinktą dalyką" onAction="#deleteSubject"/>
+            </HBox>
+
+            <!-- Statuso pranešimai -->
+            <Label fx:id="statusLabel" text="" textFill="RED" style="-fx-font-size: 14;"/>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

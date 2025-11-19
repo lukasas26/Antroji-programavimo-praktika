@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="lt.akademine.akademinesistemapraktine.controller.StudentController">
+
+    <center>
+        <TableView fx:id="studentGrades" prefWidth="600">
+            <columns>
+                <TableColumn fx:id="colSubject" text="Dalykas" prefWidth="300"/>
+                <TableColumn fx:id="colGrade" text="Pažymys" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: red;"/>
+    </bottom>
+
+</BorderPane>
